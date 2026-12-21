@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacStats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="viz-root">
+  <header class="top">
+    <div>
+      <h1 id="hostname">MacStats</h1>
+      <p class="sub" id="sysline">Connecting…</p>
+    </div>
+    <div class="top-right">
+      <span class="badge" id="thermal-state"></span>
+      <span class="live" id="live"><span class="dot"></span><span id="live-text">Live</span></span>
+      <button class="theme" id="theme-btn" title="Toggle light/dark">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="tiles" id="tiles"></section>
+
+    <section class="grid charts">
+      <article class="card">
+        <h2>Utilization <span class="unit">%</span></h2>
+        <div class="chart" id="chart-usage"></div>
+      </article>
+      <article class="card">
+        <h2>Temperature <span class="unit">°C, hottest sensor</span></h2>
+        <div class="chart" id="chart-temp"></div>
+      </article>
+      <article class="card">
+        <h2>System power <span class="unit">W</span></h2>
+        <div class="chart" id="chart-power"></div>
+      </article>
+      <article class="card">
+        <h2>Fan speed <span class="unit">RPM</span></h2>
+        <div class="chart" id="chart-fan"></div>
+      </article>
+      <article class="card">
+        <h2>Network <span class="unit">per second</span></h2>
+        <div class="chart" id="chart-net"></div>
+      </article>
+      <article class="card">
+        <h2>Disk I/O <span class="unit">per second</span></h2>
+        <div class="chart" id="chart-disk"></div>
+      </article>
+    </section>
+
+    <section class="grid details">
+      <article class="card">
+        <h2>CPU cores <span class="unit" id="core-summary"></span></h2>
+        <div class="cores" id="cores"></div>
+      </article>
+      <article class="card">
+        <h2>Memory <span class="unit" id="mem-summary"></span></h2>
+        <div id="memory"></div>
+      </article>
+      <article class="card">
+        <h2>Battery &amp; power</h2>
+        <dl class="kv" id="battery"></dl>
+      </article>
+      <article class="card">
+        <h2>Thermals &amp; fans</h2>
+        <dl class="kv" id="thermals"></dl>
+      </article>
+      <article class="card">
+        <h2>Storage <span class="unit" id="disk-name"></span></h2>
+        <div id="storage"></div>
+      </article>
+      <article class="card wide">
+        <h2>Top processes <span class="unit">by CPU</span></h2>
+        <table class="procs">
+          <thead><tr><th>Process</th><th class="num">CPU %</th><th class="num">Memory</th><th class="num">PID</th></tr></thead>
+          <tbody id="procs"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
