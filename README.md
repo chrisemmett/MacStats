@@ -31,3 +31,9 @@ with `clang` (Xcode Command Line Tools). It is rebuilt automatically when the so
 
 Temperatures show the hottest sensor in each group. SMC key names are undocumented
 and vary by chip; `bin/macstats-probe --keys` dumps every readable key if a value looks wrong.
+
+## Credits
+
+The SMC data layout and command numbers in `probe/probe.m` follow the interface
+documented by community projects, notably
+[smcFanControl](https://github.com/hholtmann/smcFanControl).
